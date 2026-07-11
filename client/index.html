@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="brand"><span class="brand-mark"></span>Notes</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Log in</button>
+      <button class="auth-tab" data-tab="register">Create account</button>
+    </div>
+
+    <form id="loginForm" class="auth-form active">
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <div class="form-error" id="loginError"></div>
+      <button type="submit" class="btn btn-primary btn-block">
+        <span class="btn-label">Log in</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+
+    <form id="registerForm" class="auth-form">
+      <label>Name
+        <input type="text" name="name" required autocomplete="name" placeholder="Ada Lovelace">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="new-password" placeholder="At least 8 characters" minlength="8">
+      </label>
+      <div class="form-error" id="registerError"></div>
+      <button type="submit" class="btn btn-primary btn-block">
+        <span class="btn-label">Create account</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+
+    
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard" id="dashboard">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span>Notes</div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search your notes…">
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary" id="newNoteBtn">+ New note</button>
+      <div class="user-menu">
+        <button class="avatar" id="avatarBtn"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-info">
+            <div class="user-name" id="userName">—</div>
+            <div class="user-email" id="userEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="content-head">
+      <h1 id="notesHeading">All notes</h1>
+      <span class="note-count" id="noteCount">0 notes</span>
+    </div>
+
+    <div class="state-panel" id="loadingPanel">
+      <div class="spinner"></div>
+      <span>Loading your notes…</span>
+    </div>
+
+    <div class="state-panel" id="errorPanel">
+      <span class="state-glyph">⚠</span>
+      <span id="errorPanelText">Something went wrong.</span>
+      <button class="btn btn-outline" id="retryLoadBtn">Try again</button>
+    </div>
+
+    <div class="state-panel" id="emptyPanel">
+      <span class="state-glyph">✎</span>
+      <span id="emptyPanelText">No notes yet — create your first one.</span>
+      <button class="btn btn-primary" id="emptyNewNoteBtn">+ New note</button>
+    </div>
+
+    <div class="notes-grid" id="notesGrid"></div>
+  </main>
+</div>
+
+<!-- ============ NOTE MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">New note</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <form id="noteForm">
+      <input type="text" id="noteTitleInput" placeholder="Title" maxlength="150" required>
+      <textarea id="noteContentInput" placeholder="Write something…" rows="10" maxlength="20000"></textarea>
+      <input type="text" id="noteTagsInput" placeholder="Tags, comma separated (optional)">
+      <label class="pin-toggle">
+        <input type="checkbox" id="notePinnedInput"> Pin this note
+      </label>
+      <div class="form-error" id="noteFormError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelNoteBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveNoteBtn">
+          <span class="btn-label">Save note</span>
+          <span class="btn-spinner"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
